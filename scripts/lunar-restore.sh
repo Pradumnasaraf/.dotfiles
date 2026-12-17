@@ -8,7 +8,8 @@
 set -e
 
 SAVED="$(cd "$(dirname "$0")/.." && pwd)/lunar/fyi.lunar.Lunar.plist.xml"
-LIVE="$HOME/Library/Preferences/fyi.lunar.Lunar.plist"
+DOMAIN="fyi.lunar.Lunar"
+LIVE="$HOME/Library/Preferences/$DOMAIN.plist"
 
 if [ ! -f "$SAVED" ]; then
   echo "No saved Lunar settings found at $SAVED"
@@ -32,10 +33,13 @@ if pgrep -x Lunar >/dev/null; then
   sleep 1
 fi
 
-python3 - "$SAVED" "$LIVE" <<'PY'
+MERGED="$(mktemp -t lunar-restore)"
+trap 'rm -f "$MERGED"' EXIT
+
+python3 - "$SAVED" "$LIVE" "$MERGED" <<'PY'
 import os, plistlib, sys
 
-saved, live = sys.argv[1], sys.argv[2]
+saved, live, merged = sys.argv[1:4]
 
 # Values that belong to this machine, not to the saved config.
 KEEP_EXACT = {
@@ -58,17 +62,19 @@ for key, value in current.items():
         prefs[key] = value
         kept.append(key)
 
-with open(live, "wb") as f:
+with open(merged, "wb") as f:
     plistlib.dump(prefs, f, fmt=plistlib.FMT_BINARY)
-os.chmod(live, 0o600)
 
-print("Restored %d settings." % len(prefs))
+print("Restoring %d settings." % len(prefs))
 if kept:
     print("Kept local values: %s" % ", ".join(sorted(kept)))
 PY
 
-# Drop the preferences cache so Lunar reads the file we just wrote.
-killall cfprefsd 2>/dev/null || true
+# Load the settings through macOS instead of copying over the plist. After a
+# plain copy, Lunar once started with old cached display settings and lost the
+# hidden menu items.
+defaults delete "$DOMAIN" 2>/dev/null || true
+defaults import "$DOMAIN" "$MERGED"
 
 open -a Lunar
 echo "Done. Lunar relaunched."

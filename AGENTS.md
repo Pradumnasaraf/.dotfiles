@@ -40,7 +40,7 @@ brew bundle dump --file ~/.dotfiles/Brewfile --force
 
 Do not pass `--describe` (removed in Homebrew 7). Review `git diff Brewfile` and mention what was added or removed.
 
-**Back up Lunar settings** after changing them: `./scripts/lunar-backup.sh`. It strips the API key, location and licence data. Keep `updateChannel` at `0` (stable). It was once switched to `1` (beta), which pulled in a Lunar 7 beta.
+**Back up Lunar settings** after changing them: `./scripts/lunar-backup.sh`. It strips the API key, location and licence data. I run the Lunar 7 beta on purpose (`updateChannel` is `1`). Do not change the version, channel or settings without asking me.
 
 **External monitor not detected**: follow `.claude/skills/fix-monitor/SKILL.md`.
 

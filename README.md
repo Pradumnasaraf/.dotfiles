@@ -79,7 +79,8 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
   - In **Logi Options+**, import `MX-Master-4-Profile_ring.lp5` from this directory.  
 
 - **Restore the Lunar config** (display brightness and hotkeys):  
-  - Install Lunar, launch it once, quit it, then run `./scripts/lunar-restore.sh`.  
+  - The saved settings are from the **Lunar 7 beta** (7.0.0b45), but Homebrew installs the stable version. Install the [beta](https://files.lunar.fyi/releases/Lunar-7.0.0b45.dmg) over it first, otherwise the hidden menu items may not carry over.  
+  - Launch Lunar once, quit it, then run `./scripts/lunar-restore.sh`.  
   - Grant Lunar the **Accessibility** permission first, otherwise the hotkeys will not register.  
 
 - **Install apps from the App Store (not available on Homebrew):**  
