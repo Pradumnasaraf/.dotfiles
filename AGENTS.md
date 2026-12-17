@@ -11,7 +11,8 @@ My macOS setup. This repo is **public**, so nothing private may ever be committe
 - `lunar/fyi.lunar.Lunar.plist.xml`: Lunar display settings, written by `scripts/lunar-backup.sh`.
 - `scripts/lunar-backup.sh`, `scripts/lunar-restore.sh`: save and apply Lunar settings.
 - `.claude/skills/fix-monitor/`: steps for when the external monitor is not detected (a Claude Code skill, but plain Markdown any agent can follow). It is symlinked into `~/.claude/skills/` so it works from any folder.
-- `Raycast.rayconfig`: Raycast export, imported by hand.
+- `Raycast.rayconfig`: old Raycast export from June 2026. Newer exports go in the `Raycast` folder in iCloud Drive, not in this repo, because they can include clipboard history and notes.
+- `MX-Master-4-Profile_ring.lp5`: Logi Options+ Actions Ring profile for the MX Master 4, imported by hand.
 - `README.md`: the new Mac setup guide. Keep it in sync when something here changes.
 
 ## Secrets

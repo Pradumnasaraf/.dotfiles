@@ -50,8 +50,10 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 8. Create symlinks for the zshrc file.
 
 ```bash
-ln -s ~/.dotfiles/.zshrc ~/.zshrc
+ln -sf ~/.dotfiles/.zshrc ~/.zshrc
 ```
+
+Oh My Zsh creates its own `.zshrc`, so `-f` is needed to replace it. The Google API key in this repo is only a placeholder. Put the real one in `~/.zshrc` and never commit it.
 
 9. Install zsh-autosuggestions extension.
 
@@ -69,14 +71,18 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
     - `Show Spotlight Search`  
     - `Show Finder Search Window`  
 
-- **Import the Raycast config** from this directory:  
-  - **Raycast > Settings > Import/Export > Import** and select `Raycast.rayconfig`.  
+- **Import the Raycast config** (Raycast 2):  
+  - Run the **Import Settings & Data** command in Raycast and select the newest `.rayconfig` file from the `Raycast` folder in iCloud Drive. It is not kept in this repo because it can include clipboard history and notes. You need the passphrase it was exported with.  
+  - To make a new export, set a passphrase in **Raycast Settings > Advanced > Export**, then run the **Export Settings & Data** command.  
+
+- **Import the mouse profile** (MX Master 4 Actions Ring):  
+  - In **Logi Options+**, import `MX-Master-4-Profile_ring.lp5` from this directory.  
 
 - **Restore the Lunar config** (display brightness and hotkeys):  
   - Install Lunar, launch it once, quit it, then run `./scripts/lunar-restore.sh`.  
   - Grant Lunar the **Accessibility** permission first, otherwise the hotkeys will not register.  
 
-- **Install apps from the App Store (also available on Homebrew):**  
+- **Install apps from the App Store (not available on Homebrew):**  
   - [Launchy](https://apps.apple.com/in/app/launchy-app-launcher-switcher/id6739782043) - A Flywheel app launcher.
   - [AnySwitch](https://apps.apple.com/in/app/anyswitch-powerful-switches/id6444313776)  - Helps lock keyboard, turn off display, and more.
   - [Amphetamine](https://apps.apple.com/in/app/amphetamine/id937984704?mt=12) - Keeps the Mac awake without changing energy settings.
@@ -84,6 +90,7 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 
 - **Install apps from the web:**  
   - [One Menu](https://www.withmarko.com/one-menu) - Turn off keyboard for cleaning
+  - [OBSBOT Center](https://www.obsbot.com/download) - Controls the OBSBOT webcam.
 
 - **Extras (That I don't use, but you might find useful):**
   - [Blip](https://blip.net) - A file sharing app, similar to Airdrop. But supports all platforms.
@@ -116,7 +123,8 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
   - **Tap to Click:** **System Preferences > Trackpad > Point & Click > Tap to Click**.  
   - **Secondary Click:** **Click in bottom right corner**.  
 
-- **Install GenCLI** with `go install github.com/Pradumnasaraf/gencli@latest`.
+- **Link the monitor fix skill** so Claude Code can use it from any folder:  
+  - `mkdir -p ~/.claude/skills && ln -s ~/.dotfiles/.claude/skills/fix-monitor ~/.claude/skills/fix-monitor`  
 
 - **Install Grammarly Extension** for [Dia.](https://chromewebstore.google.com/detail/kbfnbcaeplbcioakkpcpgfkobkghlhen?utm_source=item-share-cb)
 

@@ -8,6 +8,8 @@ brew "sqlite"
 brew "agent-browser"
 # Anti-virus software
 brew "clamav"
+# Debugger for the Go programming language
+brew "delve"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # GitHub command-line tool
@@ -16,6 +18,8 @@ brew "gh"
 brew "go"
 # Fast linters runner for Go
 brew "golangci-lint"
+# Language server for the Go language
+brew "gopls"
 # Kubernetes package manager
 brew "helm"
 # Lightweight and flexible command-line JSON processor
@@ -32,6 +36,8 @@ brew "nvm"
 brew "python@3.12"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.13"
+# State of the art linter for the Go programming language
+brew "staticcheck"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -56,6 +62,8 @@ cask "claude"
 cask "claude-code"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Security audit software
+cask "drata-agent"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Tools to protect your emails and files
@@ -90,10 +98,14 @@ cask "screen-studio"
 cask "slack"
 # Web browser
 cask "thebrowsercompany-dia"
+# Command-line interface for Vercel
+cask "vercel"
 # Multimedia player
 cask "vlc"
 # Rust-based terminal
 cask "warp"
+# Voice-to-text dictation with AI-powered auto-editing
+cask "wispr-flow"
 # Video communication and virtual meeting platform
 cask "zoom"
 vscode "anthropic.claude-code"
@@ -128,12 +140,4 @@ vscode "streetsidesoftware.code-spell-checker"
 vscode "unifiedjs.vscode-mdx"
 vscode "wayou.vscode-todo-highlight"
 vscode "yzhang.markdown-all-in-one"
-go "github.com/Pradumnasaraf/candy"
-go "github.com/go-delve/delve/cmd/dlv"
-go "github.com/Pradumnasaraf/gencli"
-go "golang.org/x/tools/gopls"
-go "github.com/Pradumnasaraf/scrapy"
-go "honnef.co/go/tools/cmd/staticcheck"
-go "github.com/Pradumnasaraf/taskit"
 uv "aviationstack-mcp"
-npm "vercel"
