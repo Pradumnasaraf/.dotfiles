@@ -117,7 +117,6 @@ source $(brew --prefix nvm)/nvm.sh
 # Mix
 alias cl="clear"
 alias CL="clear"
-export PATH="/opt/homebrew/opt/node@16/bin:$PATH"
 export GOPATH=$HOME/go
 export PATH="$GOPATH/bin:$PATH"
 
@@ -125,9 +124,6 @@ export PATH="$GOPATH/bin:$PATH"
 alias k="kubectl"
 alias K="kubectl"
 alias kube="kubectl"
-alias m="minikube"
-alias mini="minikube"
-alias ms="minikube start"
 alias kctx="kubectx"
 alias kns="kubens"
 
@@ -163,6 +159,8 @@ alias d="docker"
 alias dc="docker compose"
 
 # Python
+# Use Homebrew's Python 3.13 for python3 and pip3 instead of Apple's older one
+export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:$PATH"
 alias py="python"
 alias py3="python3"
 alias pip="pip3"
@@ -174,13 +172,19 @@ alias c="claude"
 alias cc="claude"
 
 # Homebrew
-alias brewup='omz update && brew update && brew upgrade --yes && brew upgrade --cask --yes $(brew list --cask) && brew autoremove && brew cleanup'
+# omz update runs last on purpose: when it installs an update it restarts the
+# shell with exec, which would drop any commands chained after it.
+unalias brewup 2>/dev/null
+function brewup {
+  brew update &&
+    brew upgrade --yes &&
+    brew upgrade --cask --yes $(brew list --cask) &&
+    brew autoremove &&
+    brew cleanup &&
+    omz update
+}
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/pradumnasaraf/.lmstudio/bin"
-alias cagent="/Users/pradumnasaraf/Downloads/cagent\ 0.4.10\ -\ august\ 2025/cagent-darwin-arm64"
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export JAVA_HOME="/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/microsoft-25.jdk/Contents/Home"
 source /opt/homebrew/share/google-cloud-sdk/path.zsh.inc
 source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
 

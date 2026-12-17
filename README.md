@@ -59,25 +59,7 @@ ln -s ~/.dotfiles/.zshrc ~/.zshrc
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 ```
 
-10. Start MongoDB and set it to launch at startup. [Docs for reference](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/)
-
-```bash
-brew services start mongodb-community
-```
-
-To check if MongoDB is running, run the following command:
-
-```bash
-brew services list
-```
-
-or
-
-```bash
-mongosh
-```
-
-11. Other nuances and quirks to be aware of:
+10. Other nuances and quirks to be aware of:
 
 - **Enable App Management permissions** so Homebrew can delete and reinstall apps.  
   - Go to **Settings > Privacy & Security > App Management** and add or enable your terminal.  
@@ -96,18 +78,12 @@ mongosh
 
 - **Install apps from the App Store (also available on Homebrew):**  
   - [Launchy](https://apps.apple.com/in/app/launchy-app-launcher-switcher/id6739782043) - A Flywheel app launcher.
-  - [Hidden Bar](https://apps.apple.com/in/app/hidden-bar/id1452453066) - Hides the menu bar icons.
-  - [Folder Preview](https://apps.apple.com/in/app/folder-preview/id6698876601) - Preview folders in Finder.
   - [AnySwitch](https://apps.apple.com/in/app/anyswitch-powerful-switches/id6444313776)  - Helps lock keyboard, turn off display, and more.
   - [Amphetamine](https://apps.apple.com/in/app/amphetamine/id937984704?mt=12) - Keeps the Mac awake without changing energy settings.
-  - [One Thing](https://apps.apple.com/in/app/one-thing/id1604176982?mt=12) - Add text to the menu bar
   - [PDFgear](https://apps.apple.com/in/app/pdfgear-pdf-editor-reader/id6469021132?mt=12) - PDF Editor
-  - [Perplexity](https://apps.apple.com/in/app/perplexity-ask-anything/id6714467650?mt=12) - AI Chatbot
-  - [iMovies](https://apps.apple.com/in/app/imovie/id408981434?mt=12) - Movie/video editing app
 
 - **Install apps from the web:**  
   - [One Menu](https://www.withmarko.com/one-menu) - Turn off keyboard for cleaning
-  - [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) - JVM IDE, used for Kestra work.
 
 - **Extras (That I don't use, but you might find useful):**
   - [Blip](https://blip.net) - A file sharing app, similar to Airdrop. But supports all platforms.
@@ -140,15 +116,9 @@ mongosh
   - **Tap to Click:** **System Preferences > Trackpad > Point & Click > Tap to Click**.  
   - **Secondary Click:** **Click in bottom right corner**.  
 
-- **Arc Browser Settings:**  
-  - **Enable Sync Sidebar**.  
-  - Install [iCloud Passwords](https://chromewebstore.google.com/detail/pejdijmoenmkgeppbflobdenhhabjlaj?utm_source=item-share-cb) from the **Arc Browser extension store**.  
-  - **Under Links:** Turn off `Links from other apps open in Little Arc`.  
-  - **Under Max:** Enable **Max Mode**.  
-
 - **Install GenCLI** with `go install github.com/Pradumnasaraf/gencli@latest`.
 
-- **Install Grammarly Extension** for [Arc Browser.](https://chromewebstore.google.com/detail/kbfnbcaeplbcioakkpcpgfkobkghlhen?utm_source=item-share-cb)
+- **Install Grammarly Extension** for [Dia.](https://chromewebstore.google.com/detail/kbfnbcaeplbcioakkpcpgfkobkghlhen?utm_source=item-share-cb)
 
 - **Set Hot Corners:**  
   - **System Preferences > Mission Control > Hot Corners**.  
@@ -166,7 +136,7 @@ brew bundle dump --file ~/.dotfiles/Brewfile --force
 
 Homebrew 7 dropped the `--describe` flag, so do not pass it any more. Descriptions are written by default now, which is where the comment above each entry comes from. Without `--force` the command refuses to run when the Brewfile already exists, so keep that flag to regenerate the file in place.
 
-The dump also picks up VS Code and Cursor extensions, `go install` binaries, and `uv` tools, so those lines at the bottom of the Brewfile are generated too. Nothing needs to be added by hand.
+The dump also picks up VS Code and Cursor extensions, `go install` binaries, and global `npm` and `uv` tools, so those lines at the bottom of the Brewfile are generated too. Nothing needs to be added by hand.
 
 ### Saving Lunar display settings
 
